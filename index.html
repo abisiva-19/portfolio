@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,12 +9,12 @@
   <!-- Google Fonts: Montserrat (Geometric Display & Body) & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- jsPDF CDN for Direct One-Page Resume PDF Download -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -53,13 +54,16 @@
     ::-webkit-scrollbar {
       width: 7px;
     }
+
     ::-webkit-scrollbar-track {
       background: #050806;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #1B3321;
       border-radius: 9999px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: #62D96B;
     }
@@ -84,20 +88,18 @@
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(98, 217, 107, 0.18);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.28s ease,
-                  box-shadow 0.28s ease;
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
     }
 
     .vertex-card::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(
-        380px circle at var(--mx, -400px) var(--my, -400px),
-        rgba(98, 217, 107, 0.14),
-        rgba(234, 179, 8, 0.04) 50%,
-        transparent 72%
-      );
+      background: radial-gradient(380px circle at var(--mx, -400px) var(--my, -400px),
+          rgba(98, 217, 107, 0.14),
+          rgba(234, 179, 8, 0.04) 50%,
+          transparent 72%);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -125,6 +127,7 @@
       color: #C8D6CB;
       transition: color 0.2s ease;
     }
+
     .nav-link:hover,
     .nav-link.active {
       color: #FFFFFF;
@@ -138,6 +141,7 @@
       color: #E8F5EA;
       transition: all 0.2s ease;
     }
+
     .skill-pill:hover {
       border-color: #62D96B;
       background: rgba(24, 46, 30, 0.95);
@@ -145,6 +149,7 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(98, 217, 107, 0.18);
     }
+
     .skill-pill.selected {
       background: #62D96B;
       border-color: #78E87F;
@@ -176,16 +181,26 @@
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
+
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
-    .reveal-d1 { transition-delay: 80ms; }
-    .reveal-d2 { transition-delay: 160ms; }
-    .reveal-d3 { transition-delay: 240ms; }
+
+    .reveal-d1 {
+      transition-delay: 80ms;
+    }
+
+    .reveal-d2 {
+      transition-delay: 160ms;
+    }
+
+    .reveal-d3 {
+      transition-delay: 240ms;
+    }
 
     /* Clean Print / PDF Stylesheet */
     @media print {
@@ -199,7 +214,8 @@
         display: none !important;
       }
 
-      html, body {
+      html,
+      body {
         background: #FFFFFF !important;
         color: #111827 !important;
         font-size: 10pt !important;
@@ -228,7 +244,15 @@
         transform: none !important;
       }
 
-      h1, h2, h3, h4, p, li, span, a, div {
+      h1,
+      h2,
+      h3,
+      h4,
+      p,
+      li,
+      span,
+      a,
+      div {
         color: #111827 !important;
       }
 
@@ -252,6 +276,7 @@
     }
   </style>
 </head>
+
 <body class="antialiased selection:bg-limeGreen selection:text-voidBlack">
 
   <!-- Fullscreen Animated Ambient Glow & Particle Network Canvas -->
@@ -259,19 +284,23 @@
 
   <!-- Floating Rounded Top Navigation Bar (Matches Reference Header) -->
   <header class="no-print sticky top-3 z-40 px-4 sm:px-6">
-    <div class="nav-shell max-w-6xl mx-auto rounded-2xl px-5 sm:px-7 h-16 flex items-center justify-between gap-4 shadow-2xl shadow-black/50">
+    <div
+      class="nav-shell max-w-6xl mx-auto rounded-2xl px-5 sm:px-7 h-16 flex items-center justify-between gap-4 shadow-2xl shadow-black/50">
       <!-- Brand Logo Mark -->
       <a href="#home" class="flex items-center gap-3 group">
         <span class="w-8 h-8 rounded-full flex items-center justify-center relative">
           <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 4C10.268 4 4 10.268 4 18C4 21.8 5.5 25.2 8 27.7" stroke="#62D96B" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M18 4C25.732 4 32 10.268 32 18C32 25.732 25.732 32 18 32" stroke="#62D96B" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="28 8"/>
-            <rect x="9" y="24" width="3.5" height="3.5" rx="0.8" fill="#62D96B"/>
-            <rect x="14" y="27" width="3.5" height="3.5" rx="0.8" fill="#EAB308"/>
-            <circle cx="18" cy="18" r="4" fill="#62D96B"/>
+            <path d="M18 4C10.268 4 4 10.268 4 18C4 21.8 5.5 25.2 8 27.7" stroke="#62D96B" stroke-width="3.2"
+              stroke-linecap="round" />
+            <path d="M18 4C25.732 4 32 10.268 32 18C32 25.732 25.732 32 18 32" stroke="#62D96B" stroke-width="3.2"
+              stroke-linecap="round" stroke-dasharray="28 8" />
+            <rect x="9" y="24" width="3.5" height="3.5" rx="0.8" fill="#62D96B" />
+            <rect x="14" y="27" width="3.5" height="3.5" rx="0.8" fill="#EAB308" />
+            <circle cx="18" cy="18" r="4" fill="#62D96B" />
           </svg>
         </span>
-        <span class="text-sm sm:text-base font-semibold tracking-tight text-white group-hover:text-limeGreen transition-colors">
+        <span
+          class="text-sm sm:text-base font-semibold tracking-tight text-white group-hover:text-limeGreen transition-colors">
           Abisivatharani S
         </span>
       </a>
@@ -282,22 +311,18 @@
         <a href="#profile" class="nav-link" data-nav="profile">Profile</a>
         <a href="#projects" class="nav-link" data-nav="projects">Portfolio</a>
         <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
-        <a
-          href="#contact"
-          class="px-6 py-2 rounded-full bg-limeGreen hover:bg-limeBright text-voidBlack font-semibold text-sm transition-all shadow-lg shadow-limeGreen/25"
-        >
+        <button type="button" onclick="openResumeModal()" class="nav-link cursor-pointer bg-transparent border-0">
+          Resume
+        </button>
+        <a href="#contact"
+          class="px-6 py-2 rounded-full bg-limeGreen hover:bg-limeBright text-voidBlack font-semibold text-sm transition-all shadow-lg shadow-limeGreen/25">
           Contact
         </a>
       </nav>
 
       <!-- Mobile Menu Toggle -->
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        class="md:hidden p-2 rounded-xl border border-limeGreen/30 bg-panelDark text-white hover:border-limeGreen transition-colors"
-      >
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+        class="md:hidden p-2 rounded-xl border border-limeGreen/30 bg-panelDark text-white hover:border-limeGreen transition-colors">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
@@ -305,12 +330,22 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 rounded-2xl nav-shell px-5 py-4 grid grid-cols-2 gap-2 text-sm font-medium">
-      <a href="#home" class="mobile-nav-link py-2.5 px-3 rounded-xl text-mutedWhite hover:bg-limeGreen/15 hover:text-white">Home</a>
-      <a href="#profile" class="mobile-nav-link py-2.5 px-3 rounded-xl text-mutedWhite hover:bg-limeGreen/15 hover:text-white">Profile</a>
-      <a href="#projects" class="mobile-nav-link py-2.5 px-3 rounded-xl text-mutedWhite hover:bg-limeGreen/15 hover:text-white">Portfolio</a>
-      <a href="#skills" class="mobile-nav-link py-2.5 px-3 rounded-xl text-mutedWhite hover:bg-limeGreen/15 hover:text-white">Skills</a>
-      <a href="#contact" class="mobile-nav-link py-2.5 px-3 rounded-xl bg-limeGreen text-voidBlack font-bold text-center col-span-2">Contact</a>
+    <div id="mobile-menu"
+      class="hidden md:hidden max-w-6xl mx-auto mt-2 rounded-2xl nav-shell px-5 py-4 grid grid-cols-2 gap-2 text-sm font-medium">
+      <a href="#home"
+        class="mobile-nav-link py-2.5 px-3 rounded-xl text-mutedWhite hover:bg-limeGreen/15 hover:text-white">Home</a>
+      <a href="#profile"
+        class="mobile-nav-link py-2.5 px-3 rounded-xl text-mutedWhite hover:bg-limeGreen/15 hover:text-white">Profile</a>
+      <a href="#projects"
+        class="mobile-nav-link py-2.5 px-3 rounded-xl text-mutedWhite hover:bg-limeGreen/15 hover:text-white">Portfolio</a>
+      <a href="#skills"
+        class="mobile-nav-link py-2.5 px-3 rounded-xl text-mutedWhite hover:bg-limeGreen/15 hover:text-white">Skills</a>
+      <button type="button" onclick="openResumeModal()"
+        class="mobile-nav-link py-2.5 px-3 rounded-xl border border-limeGreen/35 text-limeGreen hover:bg-limeGreen/15 text-center font-semibold col-span-2">
+        View Resume
+      </button>
+      <a href="#contact"
+        class="mobile-nav-link py-2.5 px-3 rounded-xl bg-limeGreen text-voidBlack font-bold text-center col-span-2">Contact</a>
     </div>
   </header>
 
@@ -324,13 +359,15 @@
 
         <!-- Highlighted Developer Name -->
         <h1 class="reveal reveal-d1">
-          <span class="hero-name-highlight block text-4xl sm:text-6xl lg:text-[4.75rem] font-extrabold tracking-tight leading-[1.08]">
+          <span
+            class="hero-name-highlight block text-4xl sm:text-6xl lg:text-[4.75rem] font-extrabold tracking-tight leading-[1.08]">
             Abisivatharani S
           </span>
         </h1>
 
         <!-- Crisp Role & Domain Subtitle -->
-        <p class="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-base sm:text-xl font-bold text-white tracking-tight reveal reveal-d1">
+        <p
+          class="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-base sm:text-xl font-bold text-white tracking-tight reveal reveal-d1">
           <span>Java Developer</span>
           <span class="w-1.5 h-1.5 rounded-full bg-limeGreen shadow-[0_0_8px_#62D96B]"></span>
           <span class="text-mutedWhite font-semibold">Enterprise Web &amp; SQL Systems</span>
@@ -340,12 +377,17 @@
         <div class="hero-accent-bar mx-auto mt-5 reveal reveal-d2"></div>
 
         <!-- Professional Summary -->
-        <p class="mt-6 text-sm sm:text-base lg:text-[17px] text-mutedWhite max-w-2xl mx-auto leading-relaxed reveal reveal-d2">
-          Designing and engineering dependable business software—from end-to-end <span class="text-limeGreen font-semibold">ERP &amp; Billing POS</span> workflows to <span class="text-limeGreen font-semibold">Employee Management</span> platforms—powered by clean Java, Spring Boot, and MySQL backends.
+        <p
+          class="mt-6 text-sm sm:text-base lg:text-[17px] text-mutedWhite max-w-2xl mx-auto leading-relaxed reveal reveal-d2">
+          Designing and engineering dependable business software—from end-to-end <span
+            class="text-limeGreen font-semibold">ERP &amp; Billing POS</span> workflows to <span
+            class="text-limeGreen font-semibold">Employee Management</span> platforms—powered by clean Java, Spring
+          Boot, and MySQL backends.
         </p>
 
         <!-- Centered Role & Credential Pills -->
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-[13px] font-mono text-mutedWhite reveal reveal-d2">
+        <div
+          class="mt-7 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-[13px] font-mono text-mutedWhite reveal reveal-d2">
           <span class="px-4 py-1.5 rounded-full border border-limeGreen/20 bg-panelDark/75">
             Inovate Solution Technology · Java Developer
           </span>
@@ -359,33 +401,24 @@
 
         <!-- Centered Action Buttons -->
         <div class="no-print mt-9 flex flex-wrap items-center justify-center gap-3.5 reveal reveal-d3">
-          <a
-            href="#projects"
-            class="px-7 py-3 rounded-full bg-limeGreen hover:bg-limeBright text-voidBlack font-bold text-sm transition-all shadow-lg shadow-limeGreen/30"
-          >
+          <a href="#projects"
+            class="px-7 py-3 rounded-full bg-limeGreen hover:bg-limeBright text-voidBlack font-bold text-sm transition-all shadow-lg shadow-limeGreen/30">
             Explore Projects
           </a>
-          <a
-            href="#contact"
-            class="px-6 py-3 rounded-full border border-limeGreen/35 bg-panelDark/85 hover:border-limeGreen text-white font-semibold text-sm transition-all"
-          >
+          <a href="#contact"
+            class="px-6 py-3 rounded-full border border-limeGreen/35 bg-panelDark/85 hover:border-limeGreen text-white font-semibold text-sm transition-all">
             Contact Details
           </a>
-          <button
-            type="button"
-            onclick="copyEmail()"
-            class="px-6 py-3 rounded-full border border-white/15 bg-white/5 hover:border-limeGreen/50 text-mutedWhite hover:text-white font-medium text-sm transition-all"
-          >
+          <button type="button" onclick="copyEmail()"
+            class="px-6 py-3 rounded-full border border-white/15 bg-white/5 hover:border-limeGreen/50 text-mutedWhite hover:text-white font-medium text-sm transition-all">
             Copy Email
           </button>
-          <button
-            id="download-resume-btn"
-            type="button"
-            onclick="downloadResumePDF()"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-limeGreen/35 bg-panelDark/85 hover:border-limeGreen hover:bg-panelDark text-white font-semibold text-sm transition-all shadow-md shadow-black/30"
-          >
-            <svg class="w-4 h-4 text-limeGreen shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v11m0 0l-4-4m4 4l4-4"></path>
+          <button id="download-resume-btn" type="button" onclick="downloadResumePDF()"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-limeGreen/35 bg-panelDark/85 hover:border-limeGreen hover:bg-panelDark text-white font-semibold text-sm transition-all shadow-md shadow-black/30">
+            <svg class="w-4 h-4 text-limeGreen shrink-0" fill="none" stroke="currentColor" stroke-width="2.2"
+              viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v11m0 0l-4-4m4 4l4-4"></path>
             </svg>
             <span id="download-resume-label">Resume (PDF)</span>
           </button>
@@ -412,11 +445,16 @@
           </h2>
 
           <p class="mt-6 text-sm sm:text-[15px] text-mutedWhite leading-[1.8]">
-            I am a Java Developer with <strong class="text-white font-semibold">1.5+ years of hands-on experience</strong> at <strong class="text-white font-semibold">Inovate Solution Technology</strong> and a B.Tech graduate in Information Technology from <strong class="text-white font-semibold">Sethu Institute of Technology</strong>.
+            I am a Java Developer with <strong class="text-white font-semibold">1.5+ years of hands-on
+              experience</strong> at <strong class="text-white font-semibold">Inovate Solution Technology</strong> and a
+            B.Tech graduate in Information Technology from <strong class="text-white font-semibold">Sethu Institute of
+              Technology</strong>.
           </p>
 
           <p class="mt-4 text-sm sm:text-[15px] text-mutedWhite leading-[1.8]">
-            I specialize in building scalable backend services, RESTful APIs, and normalized relational databases using <strong class="text-white font-semibold">Java, Spring Boot, and MySQL</strong>—turning complex operational workflows into clean, dependable enterprise software.
+            I specialize in building scalable backend services, RESTful APIs, and normalized relational databases using
+            <strong class="text-white font-semibold">Java, Spring Boot, and MySQL</strong>—turning complex operational
+            workflows into clean, dependable enterprise software.
           </p>
         </div>
 
@@ -425,7 +463,8 @@
           <div class="vertex-card rounded-[28px] p-6 sm:p-9">
             <!-- Profile Identity Header -->
             <div class="flex flex-col sm:flex-row items-center sm:items-center gap-6">
-              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-[#16301D] to-[#09120B] border-[3px] border-limeGreen flex items-center justify-center shrink-0 shadow-xl shadow-limeGreen/20">
+              <div
+                class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-[#16301D] to-[#09120B] border-[3px] border-limeGreen flex items-center justify-center shrink-0 shadow-xl shadow-limeGreen/20">
                 <span class="text-4xl font-extrabold text-white tracking-tight">
                   A<span class="text-limeGreen">S</span>
                 </span>
@@ -444,21 +483,24 @@
 
             <!-- 3 Alternating Stat Blocks (Green / Pure White / Green) -->
             <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="rounded-2xl bg-limeGreen text-voidBlack p-6 text-center shadow-lg shadow-limeGreen/20 transition-transform duration-200 hover:-translate-y-1">
+              <div
+                class="rounded-2xl bg-limeGreen text-voidBlack p-6 text-center shadow-lg shadow-limeGreen/20 transition-transform duration-200 hover:-translate-y-1">
                 <div class="text-4xl font-extrabold tracking-tight">1.5+</div>
                 <div class="mt-1.5 text-xs sm:text-sm font-semibold leading-snug">
                   Years<br />Experience
                 </div>
               </div>
 
-              <div class="rounded-2xl bg-white text-voidBlack p-6 text-center shadow-lg shadow-white/10 transition-transform duration-200 hover:-translate-y-1">
+              <div
+                class="rounded-2xl bg-white text-voidBlack p-6 text-center shadow-lg shadow-white/10 transition-transform duration-200 hover:-translate-y-1">
                 <div class="text-4xl font-extrabold tracking-tight">03+</div>
                 <div class="mt-1.5 text-xs sm:text-sm font-semibold leading-snug">
                   Enterprise<br />Systems
                 </div>
               </div>
 
-              <div class="rounded-2xl bg-limeGreen text-voidBlack p-6 text-center shadow-lg shadow-limeGreen/20 transition-transform duration-200 hover:-translate-y-1">
+              <div
+                class="rounded-2xl bg-limeGreen text-voidBlack p-6 text-center shadow-lg shadow-limeGreen/20 transition-transform duration-200 hover:-translate-y-1">
                 <div class="text-4xl font-extrabold tracking-tight">14</div>
                 <div class="mt-1.5 text-xs sm:text-sm font-semibold leading-snug">
                   Core Tech<br />Skills
@@ -489,21 +531,24 @@
         <div class="space-y-6">
           <!-- Work Experience Card -->
           <div class="vertex-card rounded-[24px] p-6 sm:p-8 reveal">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-limeGreen/20">
+            <div
+              class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-limeGreen/20">
               <div>
                 <span class="font-mono text-xs uppercase tracking-widest text-limeGreen">Work Experience</span>
                 <h3 class="mt-1.5 text-xl sm:text-2xl font-extrabold text-white">
                   Java Developer
                 </h3>
                 <p class="mt-1 text-sm sm:text-base text-mutedWhite">
-                  <a href="https://www.inovatesolutiontechnology.in/" target="_blank" rel="noopener noreferrer" class="text-limeGreen font-semibold hover:underline underline-offset-4">
+                  <a href="https://www.inovatesolutiontechnology.in/" target="_blank" rel="noopener noreferrer"
+                    class="text-limeGreen font-semibold hover:underline underline-offset-4">
                     Inovate Solution Technology
                   </a>
                   · Madurai, Tamil Nadu, India (On-site)
                 </p>
               </div>
               <div class="flex flex-wrap sm:flex-col items-start sm:items-end gap-1.5 shrink-0">
-                <span class="px-3.5 py-1 rounded-full bg-limeGreen/15 border border-limeGreen/40 font-mono text-xs font-semibold text-limeGreen">
+                <span
+                  class="px-3.5 py-1 rounded-full bg-limeGreen/15 border border-limeGreen/40 font-mono text-xs font-semibold text-limeGreen">
                   Aug 2025 – Present · 1 yr 5 mos
                 </span>
                 <span class="font-mono text-xs text-amberGlow">Full-time</span>
@@ -515,12 +560,8 @@
                 <p class="text-sm text-mutedWhite">
                   Backend &amp; full-stack engineering across ERP, Billing &amp; POS, and EMS platforms.
                 </p>
-                <button
-                  id="toggle-exp-btn"
-                  type="button"
-                  aria-expanded="true"
-                  class="no-print shrink-0 px-3.5 py-1.5 rounded-full border border-limeGreen/35 bg-voidBlack/60 hover:border-limeGreen text-xs font-mono text-limeGreen transition-colors"
-                >
+                <button id="toggle-exp-btn" type="button" aria-expanded="true"
+                  class="no-print shrink-0 px-3.5 py-1.5 rounded-full border border-limeGreen/35 bg-voidBlack/60 hover:border-limeGreen text-xs font-mono text-limeGreen transition-colors">
                   Collapse
                 </button>
               </div>
@@ -528,22 +569,29 @@
               <ul id="exp-list" class="space-y-3.5 text-sm text-mutedWhite leading-relaxed">
                 <li class="flex items-start gap-3">
                   <span class="mt-2 w-2 h-2 rounded-full bg-limeGreen shrink-0"></span>
-                  <span><strong class="text-white font-semibold">Enterprise Resource Planning (ERP):</strong> Designed and implemented backend business logic, procurement workflows, order tracking, and operational reporting modules backed by structured SQL schemas.</span>
+                  <span><strong class="text-white font-semibold">Enterprise Resource Planning (ERP):</strong> Designed
+                    and implemented backend business logic, procurement workflows, order tracking, and operational
+                    reporting modules backed by structured SQL schemas.</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="mt-2 w-2 h-2 rounded-full bg-limeGreen shrink-0"></span>
-                  <span><strong class="text-white font-semibold">Billing &amp; Point of Sale (POS):</strong> Built real-time billing calculations, invoice generation, tax/discount validation, and automated stock synchronization to keep sales desk transactions and inventory records aligned.</span>
+                  <span><strong class="text-white font-semibold">Billing &amp; Point of Sale (POS):</strong> Built
+                    real-time billing calculations, invoice generation, tax/discount validation, and automated stock
+                    synchronization to keep sales desk transactions and inventory records aligned.</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <span class="mt-2 w-2 h-2 rounded-full bg-limeGreen shrink-0"></span>
-                  <span><strong class="text-white font-semibold">Employee Management System (EMS):</strong> Developed core HR and employee management modules—employee records, attendance/leave tracking, payroll support, and role-based access control.</span>
+                  <span><strong class="text-white font-semibold">Employee Management System (EMS):</strong> Developed
+                    core HR and employee management modules—employee records, attendance/leave tracking, payroll
+                    support, and role-based access control.</span>
                 </li>
               </ul>
             </div>
           </div>
 
           <!-- Education Card (Compact Horizontal Layout) -->
-          <div class="vertex-card rounded-[24px] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 reveal reveal-d1">
+          <div
+            class="vertex-card rounded-[24px] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 reveal reveal-d1">
             <div>
               <span class="font-mono text-xs uppercase tracking-widest text-limeGreen">Education</span>
               <h3 class="mt-1.5 text-xl sm:text-2xl font-extrabold text-white leading-snug">
@@ -554,8 +602,10 @@
               </p>
             </div>
 
-            <div class="flex flex-wrap sm:flex-col items-start sm:items-end gap-2 shrink-0 pt-4 sm:pt-0 border-t sm:border-t-0 border-limeGreen/20">
-              <span class="px-3.5 py-1 rounded-full bg-limeGreen/15 border border-limeGreen/40 font-mono text-xs font-semibold text-limeGreen">
+            <div
+              class="flex flex-wrap sm:flex-col items-start sm:items-end gap-2 shrink-0 pt-4 sm:pt-0 border-t sm:border-t-0 border-limeGreen/20">
+              <span
+                class="px-3.5 py-1 rounded-full bg-limeGreen/15 border border-limeGreen/40 font-mono text-xs font-semibold text-limeGreen">
                 B.Tech IT
               </span>
               <span class="font-mono text-xs text-amberGlow">
@@ -586,31 +636,27 @@
         <!-- Search & Filter Toolbar -->
         <div class="no-print flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 reveal">
           <div role="tablist" aria-label="Filter projects" class="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" data-proj-cat="all" class="proj-cat-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-limeGreen text-voidBlack border border-limeGreen transition-colors">
+            <button type="button" data-proj-cat="all"
+              class="proj-cat-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-limeGreen text-voidBlack border border-limeGreen transition-colors">
               All (3)
             </button>
-            <button type="button" data-proj-cat="Enterprise SaaS" class="proj-cat-btn px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-panelDark text-mutedWhite border border-limeGreen/25 hover:border-limeGreen hover:text-white transition-colors">
+            <button type="button" data-proj-cat="Enterprise SaaS"
+              class="proj-cat-btn px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-panelDark text-mutedWhite border border-limeGreen/25 hover:border-limeGreen hover:text-white transition-colors">
               Enterprise SaaS (3)
             </button>
           </div>
 
           <div class="relative w-full sm:w-72">
-            <input
-              id="project-search"
-              type="text"
-              placeholder="Search by tech or keyword..."
+            <input id="project-search" type="text" placeholder="Search by tech or keyword..."
               aria-label="Search projects"
-              class="w-full pl-9 pr-8 py-2.5 rounded-full border border-limeGreen/25 bg-panelDark/90 text-xs sm:text-sm text-white placeholder:text-mutedWhite/60 focus:outline-none focus:border-limeGreen"
-            />
-            <svg class="w-4 h-4 text-limeGreen absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+              class="w-full pl-9 pr-8 py-2.5 rounded-full border border-limeGreen/25 bg-panelDark/90 text-xs sm:text-sm text-white placeholder:text-mutedWhite/60 focus:outline-none focus:border-limeGreen" />
+            <svg class="w-4 h-4 text-limeGreen absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
             </svg>
-            <button
-              id="clear-search-btn"
-              type="button"
-              aria-label="Clear search"
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-sm text-mutedWhite hover:text-white px-1"
-            >
+            <button id="clear-search-btn" type="button" aria-label="Clear search"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-sm text-mutedWhite hover:text-white px-1">
               ×
             </button>
           </div>
@@ -624,7 +670,8 @@
         <!-- Empty Search State -->
         <div id="projects-empty" class="hidden vertex-card rounded-2xl p-10 text-center">
           <p class="text-mutedWhite text-sm">No projects match your current search query.</p>
-          <button type="button" onclick="resetProjectFilters()" class="mt-4 px-5 py-2 rounded-full bg-limeGreen hover:bg-limeBright text-voidBlack text-xs font-bold">
+          <button type="button" onclick="resetProjectFilters()"
+            class="mt-4 px-5 py-2 rounded-full bg-limeGreen hover:bg-limeBright text-voidBlack text-xs font-bold">
             Reset Filters
           </button>
         </div>
@@ -651,26 +698,33 @@
         </div>
 
         <!-- Domain Filter Tabs -->
-        <div role="tablist" aria-label="Filter technical skills" class="no-print flex flex-wrap items-center justify-center gap-2 mb-7 reveal">
-          <button type="button" data-skill-cat="all" class="skill-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-limeGreen text-voidBlack border border-limeGreen transition-colors">
+        <div role="tablist" aria-label="Filter technical skills"
+          class="no-print flex flex-wrap items-center justify-center gap-2 mb-7 reveal">
+          <button type="button" data-skill-cat="all"
+            class="skill-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-limeGreen text-voidBlack border border-limeGreen transition-colors">
             All Skills
           </button>
-          <button type="button" data-skill-cat="Backend & APIs" class="skill-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-panelDark text-mutedWhite border border-limeGreen/25 hover:border-limeGreen hover:text-white transition-colors">
+          <button type="button" data-skill-cat="Backend & APIs"
+            class="skill-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-panelDark text-mutedWhite border border-limeGreen/25 hover:border-limeGreen hover:text-white transition-colors">
             Backend &amp; APIs
           </button>
-          <button type="button" data-skill-cat="Databases" class="skill-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-panelDark text-mutedWhite border border-limeGreen/25 hover:border-limeGreen hover:text-white transition-colors">
+          <button type="button" data-skill-cat="Databases"
+            class="skill-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-panelDark text-mutedWhite border border-limeGreen/25 hover:border-limeGreen hover:text-white transition-colors">
             Databases
           </button>
-          <button type="button" data-skill-cat="Frontend & UI" class="skill-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-panelDark text-mutedWhite border border-limeGreen/25 hover:border-limeGreen hover:text-white transition-colors">
+          <button type="button" data-skill-cat="Frontend & UI"
+            class="skill-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-panelDark text-mutedWhite border border-limeGreen/25 hover:border-limeGreen hover:text-white transition-colors">
             Frontend &amp; UI
           </button>
-          <button type="button" data-skill-cat="Tools & Engineering" class="skill-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-panelDark text-mutedWhite border border-limeGreen/25 hover:border-limeGreen hover:text-white transition-colors">
+          <button type="button" data-skill-cat="Tools & Engineering"
+            class="skill-cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-panelDark text-mutedWhite border border-limeGreen/25 hover:border-limeGreen hover:text-white transition-colors">
             Tools &amp; Engineering
           </button>
         </div>
 
         <!-- Interactive Skill Context Inspector Banner -->
-        <div id="skill-inspector" class="hidden no-print max-w-3xl mx-auto mb-7 p-4 rounded-2xl border border-limeGreen/60 bg-panelDark/95 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg shadow-limeGreen/15">
+        <div id="skill-inspector"
+          class="hidden no-print max-w-3xl mx-auto mb-7 p-4 rounded-2xl border border-limeGreen/60 bg-panelDark/95 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg shadow-limeGreen/15">
           <div class="text-xs sm:text-sm text-white">
             <span id="inspector-skill-name" class="font-mono font-bold text-limeGreen"></span>
             <span class="mx-2 text-mutedWhite">—</span>
@@ -680,7 +734,8 @@
             <a href="#projects" class="text-limeGreen hover:underline underline-offset-4">
               View matching projects
             </a>
-            <button type="button" onclick="clearSkillSelection()" class="px-3 py-1 rounded-full border border-limeGreen/30 bg-voidBlack text-mutedWhite hover:text-white hover:border-limeGreen">
+            <button type="button" onclick="clearSkillSelection()"
+              class="px-3 py-1 rounded-full border border-limeGreen/30 bg-voidBlack text-mutedWhite hover:text-white hover:border-limeGreen">
               Clear
             </button>
           </div>
@@ -711,18 +766,19 @@
 
         <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
           <!-- Click-to-Copy Email Card -->
-          <button
-            type="button"
-            onclick="copyEmail()"
-            class="vertex-card rounded-[24px] p-7 text-center group cursor-pointer focus:outline-none focus:border-limeGreen"
-          >
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-limeGreen/15 border border-limeGreen/35 flex items-center justify-center text-limeGreen group-hover:bg-limeGreen group-hover:text-voidBlack transition-colors">
+          <button type="button" onclick="copyEmail()"
+            class="vertex-card rounded-[24px] p-7 text-center group cursor-pointer focus:outline-none focus:border-limeGreen">
+            <div
+              class="w-12 h-12 mx-auto rounded-2xl bg-limeGreen/15 border border-limeGreen/35 flex items-center justify-center text-limeGreen group-hover:bg-limeGreen group-hover:text-voidBlack transition-colors">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                </path>
               </svg>
             </div>
             <h3 class="mt-4 text-base font-bold text-white">Email</h3>
-            <p class="mt-1.5 font-mono text-xs sm:text-sm text-mutedWhite group-hover:text-limeGreen transition-colors break-all">
+            <p
+              class="mt-1.5 font-mono text-xs sm:text-sm text-mutedWhite group-hover:text-limeGreen transition-colors break-all">
               abisivatharanis@gmail.com
             </p>
             <span id="copy-hint" class="no-print mt-2 inline-block font-mono text-[11px] text-limeGreen">
@@ -731,15 +787,14 @@
           </button>
 
           <!-- GitHub Card -->
-          <a
-            href="https://github.com/abisiva-19"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="vertex-card rounded-[24px] p-7 text-center group block"
-          >
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-limeGreen/15 border border-limeGreen/35 flex items-center justify-center text-limeGreen group-hover:bg-limeGreen group-hover:text-voidBlack transition-colors">
+          <a href="https://github.com/abisiva-19" target="_blank" rel="noopener noreferrer"
+            class="vertex-card rounded-[24px] p-7 text-center group block">
+            <div
+              class="w-12 h-12 mx-auto rounded-2xl bg-limeGreen/15 border border-limeGreen/35 flex items-center justify-center text-limeGreen group-hover:bg-limeGreen group-hover:text-voidBlack transition-colors">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+                <path
+                  d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z">
+                </path>
               </svg>
             </div>
             <h3 class="mt-4 text-base font-bold text-white">GitHub</h3>
@@ -752,15 +807,14 @@
           </a>
 
           <!-- LinkedIn Card -->
-          <a
-            href="https://www.linkedin.com/in/abisivatharanis"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="vertex-card rounded-[24px] p-7 text-center group block"
-          >
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-limeGreen/15 border border-limeGreen/35 flex items-center justify-center text-limeGreen group-hover:bg-limeGreen group-hover:text-voidBlack transition-colors">
+          <a href="https://www.linkedin.com/in/abisivatharanis" target="_blank" rel="noopener noreferrer"
+            class="vertex-card rounded-[24px] p-7 text-center group block">
+            <div
+              class="w-12 h-12 mx-auto rounded-2xl bg-limeGreen/15 border border-limeGreen/35 flex items-center justify-center text-limeGreen group-hover:bg-limeGreen group-hover:text-voidBlack transition-colors">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"></path>
+                <path
+                  d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z">
+                </path>
               </svg>
             </div>
             <h3 class="mt-4 text-base font-bold text-white">LinkedIn</h3>
@@ -774,9 +828,11 @@
 
           <!-- Location Card -->
           <div class="vertex-card rounded-[24px] p-7 text-center">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-limeGreen/15 border border-limeGreen/35 flex items-center justify-center text-limeGreen">
+            <div
+              class="w-12 h-12 mx-auto rounded-2xl bg-limeGreen/15 border border-limeGreen/35 flex items-center justify-center text-limeGreen">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
               </svg>
             </div>
@@ -802,41 +858,30 @@
   </footer>
 
   <!-- Toast Notification -->
-  <div
-    id="copy-toast"
-    role="status"
-    aria-live="polite"
-    class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-panelDark border border-limeGreen text-white text-xs font-mono shadow-2xl shadow-limeGreen/25"
-  >
+  <div id="copy-toast" role="status" aria-live="polite"
+    class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-panelDark border border-limeGreen text-white text-xs font-mono shadow-2xl shadow-limeGreen/25">
     <span class="w-2 h-2 rounded-full bg-limeGreen"></span>
-    <span>Copied abisivatharanis@gmail.com to clipboard</span>
+    <span id="toast-message">Copied abisivatharanis@gmail.com to clipboard</span>
   </div>
 
   <!-- Interactive Project Detail Modal -->
-  <div
-    id="project-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-    class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-voidBlack/85 backdrop-blur-sm"
-  >
-    <div class="relative w-full max-w-2xl rounded-[26px] border border-limeGreen/35 bg-[#0C170F] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+    class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-voidBlack/85 backdrop-blur-sm">
+    <div
+      class="relative w-full max-w-2xl rounded-[26px] border border-limeGreen/35 bg-[#0C170F] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-4 pb-4 border-b border-limeGreen/20">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span id="modal-category" class="font-mono text-xs font-semibold px-3 py-0.5 rounded-full bg-limeGreen/15 border border-limeGreen/40 text-limeGreen"></span>
+            <span id="modal-category"
+              class="font-mono text-xs font-semibold px-3 py-0.5 rounded-full bg-limeGreen/15 border border-limeGreen/40 text-limeGreen"></span>
             <span id="modal-period" class="font-mono text-xs text-mutedWhite"></span>
           </div>
           <h3 id="modal-title" class="mt-2.5 text-xl sm:text-2xl font-extrabold text-white leading-snug"></h3>
           <p id="modal-org" class="mt-1 text-xs sm:text-sm text-limeGreen font-semibold"></p>
         </div>
 
-        <button
-          id="close-modal-btn"
-          type="button"
-          aria-label="Close modal"
-          class="px-3.5 py-1.5 rounded-full border border-limeGreen/30 bg-voidBlack text-xs font-mono text-mutedWhite hover:text-white hover:border-limeGreen transition-colors"
-        >
+        <button id="close-modal-btn" type="button" aria-label="Close modal"
+          class="px-3.5 py-1.5 rounded-full border border-limeGreen/30 bg-voidBlack text-xs font-mono text-mutedWhite hover:text-white hover:border-limeGreen transition-colors">
           Close [Esc]
         </button>
       </div>
@@ -852,15 +897,188 @@
 
       <div class="mt-7 pt-5 border-t border-limeGreen/20 flex flex-wrap items-center justify-between gap-4">
         <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
-        <a
-          id="modal-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-limeGreen hover:bg-limeBright text-voidBlack text-xs sm:text-sm font-bold transition-colors"
-        >
+        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-limeGreen hover:bg-limeBright text-voidBlack text-xs sm:text-sm font-bold transition-colors">
           <span id="modal-link-label">Open Link</span>
         </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive One-Page Resume Preview Modal -->
+  <div id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title"
+    class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-voidBlack/85 backdrop-blur-sm">
+    <div
+      class="relative w-full max-w-4xl rounded-[24px] border border-limeGreen/35 bg-[#0C170F] shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Modal Toolbar -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 border-b border-limeGreen/20 bg-[#09120B]">
+        <div>
+          <h3 id="resume-modal-title" class="text-sm sm:text-base font-bold text-white">
+            Abisivatharani S — Resume
+          </h3>
+          <p class="font-mono text-[11px] text-mutedWhite">One-Page ATS-Friendly Resume</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="downloadResumePDF()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-limeGreen hover:bg-limeBright text-voidBlack text-xs font-bold transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v11m0 0l-4-4m4 4l4-4"></path>
+            </svg>
+            <span>Download PDF</span>
+          </button>
+          <button id="close-resume-modal-btn" type="button" aria-label="Close resume preview"
+            class="px-3.5 py-2 rounded-full border border-limeGreen/30 bg-voidBlack text-xs font-mono text-mutedWhite hover:text-white hover:border-limeGreen transition-colors">
+            Close [Esc]
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable White Paper Resume Sheet -->
+      <div class="overflow-y-auto p-4 sm:p-7 bg-[#111A14] flex justify-center">
+        <div
+          class="mx-auto w-full max-w-[780px] bg-white text-[#111827] rounded-lg shadow-2xl px-8 sm:px-12 py-8 sm:py-10 font-sans leading-relaxed">
+          <!-- Resume Header -->
+          <div class="text-center border-b-2 border-[#0f172a] pb-4 mb-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-wide text-[#0f172a]">
+              ABISIVATHARANI S
+            </h2>
+            <p class="mt-2 text-xs sm:text-[13px] text-[#334155]">
+              Madurai, Tamil Nadu, India <span class="text-[#94a3b8] mx-1.5">|</span>
+              <a href="mailto:abisivatharanis@gmail.com"
+                class="text-[#1d4ed8] hover:underline">abisivatharanis@gmail.com</a>
+            </p>
+            <div class="mt-1.5 flex flex-wrap justify-center items-center gap-2 text-xs sm:text-[13px] font-bold">
+              <a href="https://portfolio-mu-red-84.vercel.app/" target="_blank" rel="noopener noreferrer"
+                class="text-[#1d4ed8] hover:underline">Portfolio</a>
+              <span class="text-[#94a3b8] font-normal">|</span>
+              <a href="https://www.linkedin.com/in/abisivatharanis" target="_blank" rel="noopener noreferrer"
+                class="text-[#1d4ed8] hover:underline">LinkedIn</a>
+              <span class="text-[#94a3b8] font-normal">|</span>
+              <a href="https://github.com/abisiva-19" target="_blank" rel="noopener noreferrer"
+                class="text-[#1d4ed8] hover:underline">GitHub</a>
+            </div>
+          </div>
+
+          <!-- Professional Summary -->
+          <div class="mb-6">
+            <h3
+              class="text-xs font-bold uppercase tracking-widest text-[#0f172a] border-b border-[#cbd5e1] pb-1.5 mb-3">
+              Professional Summary
+            </h3>
+            <p class="text-xs sm:text-[13px] text-[#1f2937] leading-relaxed">
+              Java Developer with 1.5+ years of hands-on experience designing and engineering dependable business
+              software using Java, Spring Boot, REST APIs, and MySQL. Proven track record delivering production backend
+              modules and normalized relational databases across Enterprise Resource Planning (ERP), Billing &amp; Point
+              of Sale (POS), and Employee Management Systems (EMS) at Inovate Solution Technology.
+            </p>
+          </div>
+
+          <!-- Work Experience -->
+          <div class="mb-6">
+            <h3
+              class="text-xs font-bold uppercase tracking-widest text-[#0f172a] border-b border-[#cbd5e1] pb-1.5 mb-3">
+              Work Experience
+            </h3>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <p class="text-[13px] sm:text-sm font-bold text-[#0f172a]">
+                Java Developer — <span class="font-semibold text-[#334155]">Inovate Solution Technology</span>
+              </p>
+              <span class="text-xs font-medium text-[#475569]">Aug 2025 – Present</span>
+            </div>
+            <p class="text-xs text-[#475569] mt-1 mb-2.5">Full-time, On-site · Madurai, Tamil Nadu, India</p>
+            <ul class="list-disc pl-5 space-y-2 text-xs sm:text-[13px] text-[#1f2937]">
+              <li><strong class="text-[#0f172a]">Enterprise Resource Planning (ERP):</strong> Designed and implemented
+                backend business logic, procurement workflows, order tracking, and operational reporting modules backed
+                by structured SQL schemas.</li>
+              <li><strong class="text-[#0f172a]">Billing &amp; Point of Sale (POS):</strong> Built real-time billing
+                calculations, invoice generation, tax/discount validation, and automated stock synchronization to keep
+                sales desk transactions and inventory records aligned.</li>
+              <li><strong class="text-[#0f172a]">Employee Management System (EMS):</strong> Developed core HR and
+                employee management modules—employee records, attendance/leave tracking, payroll support, and role-based
+                access control (RBAC).</li>
+            </ul>
+          </div>
+
+          <!-- Enterprise Projects -->
+          <div class="mb-6">
+            <h3
+              class="text-xs font-bold uppercase tracking-widest text-[#0f172a] border-b border-[#cbd5e1] pb-1.5 mb-3">
+              Enterprise Projects
+            </h3>
+            <div class="space-y-3.5 text-xs sm:text-[13px] text-[#1f2937]">
+              <div>
+                <p class="font-bold text-[#0f172a] mb-1.5">Enterprise Resource Planning (ERP) System</p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li>Engineered scalable Java and Spring Boot backend services connecting core business operations from
+                    procurement and order tracking to operational reporting.</li>
+                  <li>Structured normalized MySQL database schemas and SQL queries to preserve transactional integrity
+                    and reporting accuracy across multi-module workflows.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-[#0f172a] mb-1.5">Billing &amp; Point of Sale (POS) System</p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li>Implemented accurate retail billing calculations, invoice generation, and tax/discount validation
+                    logic with clean SQL database operations and error handling.</li>
+                  <li>Automated real-time stock level updates tied directly to checkout transactions to keep sales and
+                    inventory records synchronized.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-[#0f172a] mb-1.5">Employee Management System (EMS)</p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li>Developed CRUD modules and role-based access control (RBAC) for managing employee profiles,
+                    departments, and leave approval workflows.</li>
+                  <li>Built backend logic to process attendance logs and organize SQL reporting tables supporting
+                    structured payroll operations.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical Skills -->
+          <div class="mb-6">
+            <h3
+              class="text-xs font-bold uppercase tracking-widest text-[#0f172a] border-b border-[#cbd5e1] pb-1.5 mb-3">
+              Technical Skills
+            </h3>
+            <div class="space-y-2 text-xs sm:text-[13px] text-[#1f2937]">
+              <div class="grid grid-cols-1 sm:grid-cols-[175px_1fr] gap-0.5 sm:gap-2">
+                <span class="font-bold text-[#0f172a]">Backend &amp; APIs:</span>
+                <span>Java, Spring Boot, C#, .NET, REST APIs, Object-Oriented Programming (OOP)</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[175px_1fr] gap-0.5 sm:gap-2">
+                <span class="font-bold text-[#0f172a]">Databases:</span>
+                <span>MySQL, SQL</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[175px_1fr] gap-0.5 sm:gap-2">
+                <span class="font-bold text-[#0f172a]">Frontend &amp; UI:</span>
+                <span>HTML5, CSS3, JavaScript, React.js</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-[175px_1fr] gap-0.5 sm:gap-2">
+                <span class="font-bold text-[#0f172a]">Tools &amp; Version Control:</span>
+                <span>Git, GitHub</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div>
+            <h3
+              class="text-xs font-bold uppercase tracking-widest text-[#0f172a] border-b border-[#cbd5e1] pb-1.5 mb-3">
+              Education
+            </h3>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <p class="text-[13px] sm:text-sm font-bold text-[#0f172a]">Bachelor of Technology (B.Tech) — Information
+                Technology</p>
+              <span class="text-xs font-medium text-[#475569]">Tamil Nadu, India</span>
+            </div>
+            <p class="text-xs sm:text-[13px] font-semibold text-[#334155] mt-1">Sethu Institute of Technology</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1374,9 +1592,34 @@
     projectModal.addEventListener('click', (e) => {
       if (e.target === projectModal) closeProjectModal();
     });
+
+    // Resume Preview Modal Controls
+    const resumeModal = document.getElementById('resume-modal');
+    const closeResumeModalBtn = document.getElementById('close-resume-modal-btn');
+
+    function openResumeModal() {
+      if (!resumeModal) return;
+      resumeModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeResumeModal() {
+      if (!resumeModal) return;
+      resumeModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    if (closeResumeModalBtn && resumeModal) {
+      closeResumeModalBtn.addEventListener('click', closeResumeModal);
+      resumeModal.addEventListener('click', (e) => {
+        if (e.target === resumeModal) closeResumeModal();
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !projectModal.classList.contains('hidden')) {
-        closeProjectModal();
+      if (e.key === 'Escape') {
+        if (!projectModal.classList.contains('hidden')) closeProjectModal();
+        if (resumeModal && !resumeModal.classList.contains('hidden')) closeResumeModal();
       }
     });
 
@@ -1391,6 +1634,21 @@
 
     // One-Click Copy Email (iframe-safe execCommand)
     let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('copy-toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast) return;
+      if (toastMsg) toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
     function copyEmail() {
       const email = 'abisivatharanis@gmail.com';
       const ta = document.createElement('textarea');
@@ -1401,251 +1659,33 @@
       ta.select();
       try {
         document.execCommand('copy');
-      } catch (err) {}
+      } catch (err) { }
       document.body.removeChild(ta);
 
       const hint = document.getElementById('copy-hint');
-      const toast = document.getElementById('copy-toast');
-      if (hint) hint.textContent = 'Copied to clipboard';
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        if (hint) hint.textContent = 'Click to copy';
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2400);
+      if (hint) {
+        hint.textContent = 'Copied to clipboard';
+        setTimeout(() => {
+          hint.textContent = 'Click to copy';
+        }, 2400);
+      }
+      showToast('Copied abisivatharanis@gmail.com to clipboard');
     }
 
-    // Direct One-Page ATS-Friendly Resume PDF Generator & Downloader
+    // Download the original resume PDF (embedded below, so no extra file is needed)
+    const RESUME_PDF_BASE64 = 'JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA1OTUuMjc5OTk5OTk5OTk5OTcyNyA4NDEuODg5OTk5OTk5OTk5OTg2NF0KL0Fubm90cyBbCjw8L1R5cGUgL0Fubm90IC9TdWJ0eXBlIC9MaW5rIC9SZWN0IFszMDQuOTUxNzk1Mjc1NTkwNTQxMiA3ODEuNzU1NTc0ODAzMTQ5NTU2OCA0MTYuODIzNzk1Mjc1NTkwNjEyMiA3NzEuMTc1NTc0ODAzMTQ5NjI5Nl0gL0JvcmRlciBbMCAwIDBdIC9BIDw8L1MgL1VSSSAvVVJJIChtYWlsdG86YWJpc2l2YXRoYXJhbmlzQGdtYWlsLmNvbSkgPj4gPj4KPDwvVHlwZSAvQW5ub3QgL1N1YnR5cGUgL0xpbmsgL1JlY3QgWzIyNi41Njc3OTUyNzU1OTA2MTE5IDc2Ni40NDg0ODgxODg5NzYzOTgzIDI2NC4yODc3OTUyNzU1OTA2MTA4IDc1NS44Njg0ODgxODg5NzYzNTc0XSAvQm9yZGVyIFswIDAgMF0gL0EgPDwvUyAvVVJJIC9VUkkgKGh0dHBzOi8vcG9ydGZvbGlvLW11LXJlZC04NC52ZXJjZWwuYXBwLykgPj4gPj4KPDwvVHlwZSAvQW5ub3QgL1N1YnR5cGUgL0xpbmsgL1JlY3QgWzI4Mi4xMzU3OTUyNzU1OTA2MjQgNzY2LjQ0ODQ4ODE4ODk3NjM5ODMgMzE5Ljg1NTc5NTI3NTU5MDU5NDQgNzU1Ljg2ODQ4ODE4ODk3NjM1NzRdIC9Cb3JkZXIgWzAgMCAwXSAvQSA8PC9TIC9VUkkgL1VSSSAoaHR0cHM6Ly93d3cubGlua2VkaW4uY29tL2luL2FiaXNpdmF0aGFyYW5pcykgPj4gPj4KPDwvVHlwZSAvQW5ub3QgL1N1YnR5cGUgL0xpbmsgL1JlY3QgWzMzNy43MDM3OTUyNzU1OTA2MDc2IDc2Ni40NDg0ODgxODg5NzYzOTgzIDM2OC4zMzk3OTUyNzU1OTA2MzE3IDc1NS44Njg0ODgxODg5NzYzNTc0XSAvQm9yZGVyIFswIDAgMF0gL0EgPDwvUyAvVVJJIC9VUkkgKGh0dHBzOi8vZ2l0aHViLmNvbS9hYmlzaXZhLTE5KSA+PiA+PgpdCi9Db250ZW50cyA0IDAgUgo+PgplbmRvYmoKNCAwIG9iago8PAovTGVuZ3RoIDk1OTgKPj4Kc3RyZWFtCjAuNTY3MDAwMDAwMDAwMDAwMSB3CjAgRwpCVAovRjIgMjIgVGYKMjUuMjk5OTk5OTk5OTk5OTk3MiBUTAowLjA1OSAwLjA5IDAuMTY1IHJnCjE5My40Njc3OTUyNzU1OTA2MTc2IDc5MC44NjYzNzc5NTI3NTU4OTcyIFRkCihBQklTSVZBVEhBUkFOSSBTKSBUagpFVApCVAovRjEgOS4yIFRmCjEwLjU3OTk5OTk5OTk5OTk5ODMgVEwKMC4yIDAuMjU1IDAuMzMzIHJnCjE3OC40NTE3OTUyNzU1OTA1Njk2IDc3My4yOTE1NzQ4MDMxNDk2MTUgVGQKKE1hZHVyYWksIFRhbWlsIE5hZHUsIEluZGlhKSBUagpFVApCVAovRjEgOS4yIFRmCjEwLjU3OTk5OTk5OTk5OTk5ODMgVEwKMC41OCAwLjYzOSAwLjcyMiByZwoyODcuMTAzNzk1Mjc1NTkwNTI4IDc3My4yOTE1NzQ4MDMxNDk2MTUgVGQKKCAgIHwgICApIFRqCkVUCkJUCi9GMSA5LjIgVGYKMTAuNTc5OTk5OTk5OTk5OTk4MyBUTAowLjExNCAwLjMwNiAwLjg0NyByZwozMDQuOTUxNzk1Mjc1NTkwNTQxMiA3NzMuMjkxNTc0ODAzMTQ5NjE1IFRkCihhYmlzaXZhdGhhcmFuaXNAZ21haWwuY29tKSBUagpFVApCVAovRjIgOS4yIFRmCjEwLjU3OTk5OTk5OTk5OTk5ODMgVEwKMC4xMTQgMC4zMDYgMC44NDcgcmcKMjI2LjU2Nzc5NTI3NTU5MDYxMTkgNzU3Ljk4NDQ4ODE4ODk3NjM0MjggVGQKKFBvcnRmb2xpbykgVGoKRVQKQlQKL0YxIDkuMiBUZgoxMC41Nzk5OTk5OTk5OTk5OTgzIFRMCjAuNTggMC42MzkgMC43MjIgcmcKMjY0LjI4Nzc5NTI3NTU5MDYxMDggNzU3Ljk4NDQ4ODE4ODk3NjM0MjggVGQKKCAgIHwgICApIFRqCkVUCkJUCi9GMiA5LjIgVGYKMTAuNTc5OTk5OTk5OTk5OTk4MyBUTAowLjExNCAwLjMwNiAwLjg0NyByZwoyODIuMTM1Nzk1Mjc1NTkwNjI0IDc1Ny45ODQ0ODgxODg5NzYzNDI4IFRkCihMaW5rZWRJbikgVGoKRVQKQlQKL0YxIDkuMiBUZgoxMC41Nzk5OTk5OTk5OTk5OTgzIFRMCjAuNTggMC42MzkgMC43MjIgcmcKMzE5Ljg1NTc5NTI3NTU5MDU5NDQgNzU3Ljk4NDQ4ODE4ODk3NjM0MjggVGQKKCAgIHwgICApIFRqCkVUCkJUCi9GMiA5LjIgVGYKMTAuNTc5OTk5OTk5OTk5OTk4MyBUTAowLjExNCAwLjMwNiAwLjg0NyByZwozMzcuNzAzNzk1Mjc1NTkwNjA3NiA3NTcuOTg0NDg4MTg4OTc2MzQyOCBUZAooR2l0SHViKSBUagpFVAowLjA2IDAuMDkgMC4xNiBSRwoxLjU1OTA1NTExODExMDIzNjYgdwo1MS4wMjM2MjIwNDcyNDQxMDMzIDc0Ni4wNzg5NzYzNzc5NTI2OTkzIG0KNTQ0LjI1MTk2ODUwMzkzNzA2NDMgNzQ2LjA3ODk3NjM3Nzk1MjY5OTMgbApTCkJUCi9GMiA5LjUgVGYKMTAuOTI0OTk5OTk5OTk5OTk4OSBUTAowLjA1OSAwLjA5IDAuMTY1IHJnCjUxLjAyMzYyMjA0NzI0NDEwMzMgNzI4LjUwNDE3MzIyODM0NjQxNzEgVGQKKFBST0ZFU1NJT05BTCBTVU1NQVJZKSBUagpFVAowLjggMC44NCAwLjg4IFJHCjAuOTkyMTI1OTg0MjUxOTY4NSB3CjUxLjAyMzYyMjA0NzI0NDEwMzMgNzIzLjQwMTgxMTAyMzYyMjAzMDkgbQo1NDQuMjUxOTY4NTAzOTM3MDY0MyA3MjMuNDAxODExMDIzNjIyMDMwOSBsClMKQlQKL0YxIDkuMiBUZgoxMC41Nzk5OTk5OTk5OTk5OTgzIFRMCjAuMTIyIDAuMTYxIDAuMjE2IHJnCjUxLjAyMzYyMjA0NzI0NDEwMzMgNzA4LjY2MTY1MzU0MzMwNzAxMTIgVGQKKEphdmEgRGV2ZWxvcGVyIHdpdGggMS41KyB5ZWFycyBvZiBoYW5kcy1vbiBleHBlcmllbmNlIGRlc2lnbmluZyBhbmQgZW5naW5lZXJpbmcgZGVwZW5kYWJsZSBidXNpbmVzcyBzb2Z0d2FyZSB1c2luZykgVGoKVCogKEphdmEsIFNwcmluZyBCb290LCBSRVNUIEFQSXMsIGFuZCBNeVNRTC4gUHJvdmVuIHRyYWNrIHJlY29yZCBkZWxpdmVyaW5nIHByb2R1Y3Rpb24gYmFja2VuZCBtb2R1bGVzIGFuZCBub3JtYWxpemVkKSBUagpUKiAocmVsYXRpb25hbCBkYXRhYmFzZXMgYWNyb3NzIEVudGVycHJpc2UgUmVzb3VyY2UgUGxhbm5pbmcgXChFUlBcKSwgQmlsbGluZyAmIFBvaW50IG9mIFNhbGUgXChQT1NcKSwgYW5kIEVtcGxveWVlKSBUagpUKiAoTWFuYWdlbWVudCBTeXN0ZW1zIFwoRU1TXCkgYXQgSW5vdmF0ZSBTb2x1dGlvbiBUZWNobm9sb2d5LikgVGoKRVQKQlQKL0YyIDkuNSBUZgoxMC45MjQ5OTk5OTk5OTk5OTg5IFRMCjAuMDU5IDAuMDkgMC4xNjUgcmcKNTEuMDIzNjIyMDQ3MjQ0MTAzMyA2MzguOTI5MzcwMDc4NzQwMTM0OSBUZAooV09SSyBFWFBFUklFTkNFKSBUagpFVAowLjggMC44NCAwLjg4IFJHCjAuOTkyMTI1OTg0MjUxOTY4NSB3CjUxLjAyMzYyMjA0NzI0NDEwMzMgNjMzLjgyNzAwNzg3NDAxNTYzNSBtCjU0NC4yNTE5Njg1MDM5MzcwNjQzIDYzMy44MjcwMDc4NzQwMTU2MzUgbApTCkJUCi9GMiA5LjkgVGYKMTEuMzg0OTk5OTk5OTk5OTk5OCBUTAowLjA1OSAwLjA5IDAuMTY1IHJnCjUxLjAyMzYyMjA0NzI0NDEwMzMgNjE5LjA4Njg1MDM5MzcwMDcyOSBUZAooSmF2YSBEZXZlbG9wZXIglyBJbm92YXRlIFNvbHV0aW9uIFRlY2hub2xvZ3kpIFRqCkVUCkJUCi9GMSA4LjggVGYKMTAuMTE5OTk5OTk5OTk5OTk5MiBUTAowLjI3OCAwLjMzMyAwLjQxMiByZwo0NjcuMDc1OTY4NTAzOTM3MDE5NyA2MTkuMDg2ODUwMzkzNzAwNzI5IFRkCihBdWcgMjAyNSCWIFByZXNlbnQpIFRqCkVUCkJUCi9GMSA4LjggVGYKMTAuMTE5OTk5OTk5OTk5OTk5MiBUTAowLjI3OCAwLjMzMyAwLjQxMiByZwo1MS4wMjM2MjIwNDcyNDQxMDMzIDYwNi4wNDc0ODAzMTQ5NjA1ODA1IFRkCihGdWxsLXRpbWUsIE9uLXNpdGUgtyBNYWR1cmFpLCBUYW1pbCBOYWR1LCBJbmRpYSkgVGoKRVQKQlQKL0YxIDkuMSBUZgoxMC40NjQ5OTk5OTk5OTk5OTgxIFRMCjAuMTIyIDAuMTYxIDAuMjE2IHJnCjU1LjI3NTU5MDU1MTE4MTExMDggNTkwLjc0MDM5MzcwMDc4NzMwODMgVGQKKJUpIFRqCkVUCkJUCi9GMiA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjA1OSAwLjA5IDAuMTY1IHJnCjY1Ljc2Mzc3OTUyNzU1OTA2NjIgNTkwLjc0MDM5MzcwMDc4NzMwODMgVGQKKEVudGVycHJpc2UgUmVzb3VyY2UgUGxhbm5pbmcgXChFUlBcKTopIFRqCkVUCkJUCi9GMSA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjEyMiAwLjE2MSAwLjIxNiByZwoyMjUuMjg2Nzc5NTI3NTU5MDE5NyA1OTAuNzQwMzkzNzAwNzg3MzA4MyBUZAooIERlc2lnbmVkIGFuZCBpbXBsZW1lbnRlZCBiYWNrZW5kIGJ1c2luZXNzIGxvZ2ljLCBwcm9jdXJlbWVudCB3b3JrZmxvd3MsKSBUagpFVApCVAovRjEgOS4xIFRmCjEwLjQ2NDk5OTk5OTk5OTk5ODEgVEwKMC4xMjIgMC4xNjEgMC4yMTYgcmcKNjUuNzYzNzc5NTI3NTU5MDY2MiA1NzcuODQyNzU1OTA1NTExNjk0NCBUZAoob3JkZXIgdHJhY2tpbmcsIGFuZCBvcGVyYXRpb25hbCByZXBvcnRpbmcgbW9kdWxlcyBiYWNrZWQgYnkgc3RydWN0dXJlZCBTUUwgc2NoZW1hcy4pIFRqCkVUCkJUCi9GMSA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjEyMiAwLjE2MSAwLjIxNiByZwo1NS4yNzU1OTA1NTExODExMTA4IDU2Mi4xMTA0NzI0NDA5NDQ4MTgxIFRkCiiVKSBUagpFVApCVAovRjIgOS4xIFRmCjEwLjQ2NDk5OTk5OTk5OTk5ODEgVEwKMC4wNTkgMC4wOSAwLjE2NSByZwo2NS43NjM3Nzk1Mjc1NTkwNjYyIDU2Mi4xMTA0NzI0NDA5NDQ4MTgxIFRkCihCaWxsaW5nICYgUG9pbnQgb2YgU2FsZSBcKFBPU1wpOikgVGoKRVQKQlQKL0YxIDkuMSBUZgoxMC40NjQ5OTk5OTk5OTk5OTgxIFRMCjAuMTIyIDAuMTYxIDAuMjE2IHJnCjE5MC43OTc3Nzk1Mjc1NTkwNDM4IDU2Mi4xMTA0NzI0NDA5NDQ4MTgxIFRkCiggQnVpbHQgcmVhbC10aW1lIGJpbGxpbmcgY2FsY3VsYXRpb25zLCBpbnZvaWNlIGdlbmVyYXRpb24sIHRheC9kaXNjb3VudCB2YWxpZGF0aW9uLCBhbmQpIFRqCkVUCkJUCi9GMSA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjEyMiAwLjE2MSAwLjIxNiByZwo2NS43NjM3Nzk1Mjc1NTkwNjYyIDU0OS4yMTI4MzQ2NDU2NjkzMTggVGQKKGF1dG9tYXRlZCBzdG9jayBzeW5jaHJvbml6YXRpb24gdG8ga2VlcCBzYWxlcyBkZXNrIHRyYW5zYWN0aW9ucyBhbmQgaW52ZW50b3J5IHJlY29yZHMgYWxpZ25lZC4pIFRqCkVUCkJUCi9GMSA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjEyMiAwLjE2MSAwLjIxNiByZwo1NS4yNzU1OTA1NTExODExMTA4IDUzMy40ODA1NTExODExMDIzMjggVGQKKJUpIFRqCkVUCkJUCi9GMiA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjA1OSAwLjA5IDAuMTY1IHJnCjY1Ljc2Mzc3OTUyNzU1OTA2NjIgNTMzLjQ4MDU1MTE4MTEwMjMyOCBUZAooRW1wbG95ZWUgTWFuYWdlbWVudCBTeXN0ZW0gXChFTVNcKTopIFRqCkVUCkJUCi9GMSA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjEyMiAwLjE2MSAwLjIxNiByZwoyMzIuMjAyNzc5NTI3NTU5MDczNCA1MzMuNDgwNTUxMTgxMTAyMzI4IFRkCiggRGV2ZWxvcGVkIGNvcmUgSFIgYW5kIGVtcGxveWVlIG1hbmFnZW1lbnQgbW9kdWxlc5dlbXBsb3llZSByZWNvcmRzLCkgVGoKRVQKQlQKL0YxIDkuMSBUZgoxMC40NjQ5OTk5OTk5OTk5OTgxIFRMCjAuMTIyIDAuMTYxIDAuMjE2IHJnCjY1Ljc2Mzc3OTUyNzU1OTA2NjIgNTIwLjU4MjkxMzM4NTgyNjcxNDEgVGQKKGF0dGVuZGFuY2UvbGVhdmUgdHJhY2tpbmcsIHBheXJvbGwgc3VwcG9ydCwgYW5kIHJvbGUtYmFzZWQgYWNjZXNzIGNvbnRyb2wgXChSQkFDXCkuKSBUagpFVApCVAovRjIgOS41IFRmCjEwLjkyNDk5OTk5OTk5OTk5ODkgVEwKMC4wNTkgMC4wOSAwLjE2NSByZwo1MS4wMjM2MjIwNDcyNDQxMDMzIDQ4Ny4yNzU4MjY3NzE2NTM0OTg4IFRkCihFTlRFUlBSSVNFIFBST0pFQ1RTKSBUagpFVAowLjggMC44NCAwLjg4IFJHCjAuOTkyMTI1OTg0MjUxOTY4NSB3CjUxLjAyMzYyMjA0NzI0NDEwMzMgNDgyLjE3MzQ2NDU2NjkyOTExMjYgbQo1NDQuMjUxOTY4NTAzOTM3MDY0MyA0ODIuMTczNDY0NTY2OTI5MTEyNiBsClMKQlQKL0YyIDkuNiBUZgoxMS4wMzk5OTk5OTk5OTk5OTkxIFRMCjAuMDU5IDAuMDkgMC4xNjUgcmcKNTEuMDIzNjIyMDQ3MjQ0MTAzMyA0NjcuNDMzMzA3MDg2NjE0MTQ5NyBUZAooRW50ZXJwcmlzZSBSZXNvdXJjZSBQbGFubmluZyBcKEVSUFwpIFN5c3RlbSkgVGoKRVQKQlQKL0YxIDkuMSBUZgoxMC40NjQ5OTk5OTk5OTk5OTgxIFRMCjAuMTIyIDAuMTYxIDAuMjE2IHJnCjU1LjI3NTU5MDU1MTE4MTExMDggNDUzLjgyNzAwNzg3NDAxNTY5MTkgVGQKKJUpIFRqCkVUCkJUCi9GMSA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjEyMiAwLjE2MSAwLjIxNiByZwo2NS43NjM3Nzk1Mjc1NTkwNjYyIDQ1My44MjcwMDc4NzQwMTU2OTE5IFRkCihFbmdpbmVlcmVkIHNjYWxhYmxlIEphdmEgYW5kIFNwcmluZyBCb290IGJhY2tlbmQgc2VydmljZXMgY29ubmVjdGluZyBjb3JlIGJ1c2luZXNzIG9wZXJhdGlvbnMgZnJvbSBwcm9jdXJlbWVudCkgVGoKVCogKGFuZCBvcmRlciB0cmFja2luZyB0byBvcGVyYXRpb25hbCByZXBvcnRpbmcuKSBUagpFVApCVAovRjEgOS4xIFRmCjEwLjQ2NDk5OTk5OTk5OTk5ODEgVEwKMC4xMjIgMC4xNjEgMC4yMTYgcmcKNTUuMjc1NTkwNTUxMTgxMTEwOCA0MjUuMTk3MDg2NjE0MTczMTQ0OSBUZAoolSkgVGoKRVQKQlQKL0YxIDkuMSBUZgoxMC40NjQ5OTk5OTk5OTk5OTgxIFRMCjAuMTIyIDAuMTYxIDAuMjE2IHJnCjY1Ljc2Mzc3OTUyNzU1OTA2NjIgNDI1LjE5NzA4NjYxNDE3MzE0NDkgVGQKKFN0cnVjdHVyZWQgbm9ybWFsaXplZCBNeVNRTCBkYXRhYmFzZSBzY2hlbWFzIGFuZCBTUUwgcXVlcmllcyB0byBwcmVzZXJ2ZSB0cmFuc2FjdGlvbmFsIGludGVncml0eSBhbmQgcmVwb3J0aW5nKSBUagpUKiAoYWNjdXJhY3kgYWNyb3NzIG11bHRpLW1vZHVsZSB3b3JrZmxvd3MuKSBUagpFVApCVAovRjIgOS42IFRmCjExLjAzOTk5OTk5OTk5OTk5OTEgVEwKMC4wNTkgMC4wOSAwLjE2NSByZwo1MS4wMjM2MjIwNDcyNDQxMDMzIDM5Mi4wMzE3MzIyODM0NjQ1MjExIFRkCihCaWxsaW5nICYgUG9pbnQgb2YgU2FsZSBcKFBPU1wpIFN5c3RlbSkgVGoKRVQKQlQKL0YxIDkuMSBUZgoxMC40NjQ5OTk5OTk5OTk5OTgxIFRMCjAuMTIyIDAuMTYxIDAuMjE2IHJnCjU1LjI3NTU5MDU1MTE4MTExMDggMzc4LjQyNTQzMzA3MDg2NjA2MzIgVGQKKJUpIFRqCkVUCkJUCi9GMSA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjEyMiAwLjE2MSAwLjIxNiByZwo2NS43NjM3Nzk1Mjc1NTkwNjYyIDM3OC40MjU0MzMwNzA4NjYwNjMyIFRkCihJbXBsZW1lbnRlZCBhY2N1cmF0ZSByZXRhaWwgYmlsbGluZyBjYWxjdWxhdGlvbnMsIGludm9pY2UgZ2VuZXJhdGlvbiwgYW5kIHRheC9kaXNjb3VudCB2YWxpZGF0aW9uIGxvZ2ljIHdpdGggY2xlYW4gU1FMKSBUagpUKiAoZGF0YWJhc2Ugb3BlcmF0aW9ucyBhbmQgZXJyb3IgaGFuZGxpbmcuKSBUagpFVApCVAovRjEgOS4xIFRmCjEwLjQ2NDk5OTk5OTk5OTk5ODEgVEwKMC4xMjIgMC4xNjEgMC4yMTYgcmcKNTUuMjc1NTkwNTUxMTgxMTEwOCAzNDkuNzk1NTExODExMDIzNTczIFRkCiiVKSBUagpFVApCVAovRjEgOS4xIFRmCjEwLjQ2NDk5OTk5OTk5OTk5ODEgVEwKMC4xMjIgMC4xNjEgMC4yMTYgcmcKNjUuNzYzNzc5NTI3NTU5MDY2MiAzNDkuNzk1NTExODExMDIzNTczIFRkCihBdXRvbWF0ZWQgcmVhbC10aW1lIHN0b2NrIGxldmVsIHVwZGF0ZXMgdGllZCBkaXJlY3RseSB0byBjaGVja291dCB0cmFuc2FjdGlvbnMgdG8ga2VlcCBzYWxlcyBhbmQgaW52ZW50b3J5IHJlY29yZHMpIFRqClQqIChzeW5jaHJvbml6ZWQuKSBUagpFVApCVAovRjIgOS42IFRmCjExLjAzOTk5OTk5OTk5OTk5OTEgVEwKMC4wNTkgMC4wOSAwLjE2NSByZwo1MS4wMjM2MjIwNDcyNDQxMDMzIDMxNi42MzAxNTc0ODAzMTQ4OTI0IFRkCihFbXBsb3llZSBNYW5hZ2VtZW50IFN5c3RlbSBcKEVNU1wpKSBUagpFVApCVAovRjEgOS4xIFRmCjEwLjQ2NDk5OTk5OTk5OTk5ODEgVEwKMC4xMjIgMC4xNjEgMC4yMTYgcmcKNTUuMjc1NTkwNTUxMTgxMTEwOCAzMDMuMDIzODU4MjY3NzE2NDkxNCBUZAoolSkgVGoKRVQKQlQKL0YxIDkuMSBUZgoxMC40NjQ5OTk5OTk5OTk5OTgxIFRMCjAuMTIyIDAuMTYxIDAuMjE2IHJnCjY1Ljc2Mzc3OTUyNzU1OTA2NjIgMzAzLjAyMzg1ODI2NzcxNjQ5MTQgVGQKKERldmVsb3BlZCBDUlVEIG1vZHVsZXMgYW5kIHJvbGUtYmFzZWQgYWNjZXNzIGNvbnRyb2wgXChSQkFDXCkgZm9yIG1hbmFnaW5nIGVtcGxveWVlIHByb2ZpbGVzLCBkZXBhcnRtZW50cywgYW5kKSBUagpUKiAobGVhdmUgYXBwcm92YWwgd29ya2Zsb3dzLikgVGoKRVQKQlQKL0YxIDkuMSBUZgoxMC40NjQ5OTk5OTk5OTk5OTgxIFRMCjAuMTIyIDAuMTYxIDAuMjE2IHJnCjU1LjI3NTU5MDU1MTE4MTExMDggMjc0LjM5MzkzNzAwNzg3NDAwMTIgVGQKKJUpIFRqCkVUCkJUCi9GMSA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjEyMiAwLjE2MSAwLjIxNiByZwo2NS43NjM3Nzk1Mjc1NTkwNjYyIDI3NC4zOTM5MzcwMDc4NzQwMDEyIFRkCihCdWlsdCBiYWNrZW5kIGxvZ2ljIHRvIHByb2Nlc3MgYXR0ZW5kYW5jZSBsb2dzIGFuZCBvcmdhbml6ZSBTUUwgcmVwb3J0aW5nIHRhYmxlcyBzdXBwb3J0aW5nIHN0cnVjdHVyZWQgcGF5cm9sbCkgVGoKVCogKG9wZXJhdGlvbnMuKSBUagpFVApCVAovRjIgOS41IFRmCjEwLjkyNDk5OTk5OTk5OTk5ODkgVEwKMC4wNTkgMC4wOSAwLjE2NSByZwo1MS4wMjM2MjIwNDcyNDQxMDMzIDIyOC4xODkyMTI1OTg0MjUyMjg5IFRkCihURUNITklDQUwgU0tJTExTKSBUagpFVAowLjggMC44NCAwLjg4IFJHCjAuOTkyMTI1OTg0MjUxOTY4NSB3CjUxLjAyMzYyMjA0NzI0NDEwMzMgMjIzLjA4Njg1MDM5MzcwMDc1NzQgbQo1NDQuMjUxOTY4NTAzOTM3MDY0MyAyMjMuMDg2ODUwMzkzNzAwNzU3NCBsClMKQlQKL0YyIDkuMSBUZgoxMC40NjQ5OTk5OTk5OTk5OTgxIFRMCjAuMDU5IDAuMDkgMC4xNjUgcmcKNTEuMDIzNjIyMDQ3MjQ0MTAzMyAyMDguMzQ2NjkyOTEzMzg1ODIzIFRkCihCYWNrZW5kICYgQVBJczopIFRqCkVUCkJUCi9GMSA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjEyMiAwLjE2MSAwLjIxNiByZwoxNzUuNzQ4MDMxNDk2MDYzMDIxIDIwOC4zNDY2OTI5MTMzODU4MjMgVGQKKEphdmEsIFNwcmluZyBCb290LCBDIywgLk5FVCwgUkVTVCBBUElzLCBPYmplY3QtT3JpZW50ZWQgUHJvZ3JhbW1pbmcgXChPT1BcKSkgVGoKRVQKQlQKL0YyIDkuMSBUZgoxMC40NjQ5OTk5OTk5OTk5OTgxIFRMCjAuMDU5IDAuMDkgMC4xNjUgcmcKNTEuMDIzNjIyMDQ3MjQ0MTAzMyAxOTMuMDM5NjA2Mjk5MjEyNTUwOCBUZAooRGF0YWJhc2VzOikgVGoKRVQKQlQKL0YxIDkuMSBUZgoxMC40NjQ5OTk5OTk5OTk5OTgxIFRMCjAuMTIyIDAuMTYxIDAuMjE2IHJnCjE3NS43NDgwMzE0OTYwNjMwMjEgMTkzLjAzOTYwNjI5OTIxMjU1MDggVGQKKE15U1FMLCBTUUwpIFRqCkVUCkJUCi9GMiA5LjEgVGYKMTAuNDY0OTk5OTk5OTk5OTk4MSBUTAowLjA1OSAwLjA5IDAuMTY1IHJnCjUxLjAyMzYyMjA0NzI0NDEwMzMgMTc3LjczMjUxOTY4NTAzOTM5MjIgVGQKKEZyb250ZW5kICYgVUk6KSBUagpFVApCVAovRjEgOS4xIFRmCjEwLjQ2NDk5OTk5OTk5OTk5ODEgVEwKMC4xMjIgMC4xNjEgMC4yMTYgcmcKMTc1Ljc0ODAzMTQ5NjA2MzAyMSAxNzcuNzMyNTE5Njg1MDM5MzkyMiBUZAooSFRNTDUsIENTUzMsIEphdmFTY3JpcHQsIFJlYWN0LmpzKSBUagpFVApCVAovRjIgOS4xIFRmCjEwLjQ2NDk5OTk5OTk5OTk5ODEgVEwKMC4wNTkgMC4wOSAwLjE2NSByZwo1MS4wMjM2MjIwNDcyNDQxMDMzIDE2Mi40MjU0MzMwNzA4NjYxMiBUZAooVG9vbHMgJiBWZXJzaW9uIENvbnRyb2w6KSBUagpFVApCVAovRjEgOS4xIFRmCjEwLjQ2NDk5OTk5OTk5OTk5ODEgVEwKMC4xMjIgMC4xNjEgMC4yMTYgcmcKMTc1Ljc0ODAzMTQ5NjA2MzAyMSAxNjIuNDI1NDMzMDcwODY2MTIgVGQKKEdpdCwgR2l0SHViKSBUagpFVApCVAovRjIgOS41IFRmCjEwLjkyNDk5OTk5OTk5OTk5ODkgVEwKMC4wNTkgMC4wOSAwLjE2NSByZwo1MS4wMjM2MjIwNDcyNDQxMDMzIDEyOS41NDM1NDMzMDcwODY1NjU2IFRkCihFRFVDQVRJT04pIFRqCkVUCjAuOCAwLjg0IDAuODggUkcKMC45OTIxMjU5ODQyNTE5Njg1IHcKNTEuMDIzNjIyMDQ3MjQ0MTAzMyAxMjQuNDQxMTgxMTAyMzYyMTIyNiBtCjU0NC4yNTE5Njg1MDM5MzcwNjQzIDEyNC40NDExODExMDIzNjIxMjI2IGwKUwpCVAovRjIgOS44IFRmCjExLjI2OTk5OTk5OTk5OTk5OTYgVEwKMC4wNTkgMC4wOSAwLjE2NSByZwo1MS4wMjM2MjIwNDcyNDQxMDMzIDEwOS43MDEwMjM2MjIwNDcxNTk3IFRkCihCYWNoZWxvciBvZiBUZWNobm9sb2d5IFwoQi5UZWNoXCkglyBJbmZvcm1hdGlvbiBUZWNobm9sb2d5KSBUagpFVApCVAovRjEgOC44IFRmCjEwLjExOTk5OTk5OTk5OTk5OTIgVEwKMC4yNzggMC4zMzMgMC40MTIgcmcKNDc1LjY5OTk2ODUwMzkzNzA0MzQgMTA5LjcwMTAyMzYyMjA0NzE1OTcgVGQKKFRhbWlsIE5hZHUsIEluZGlhKSBUagpFVApCVAovRjIgOS4xIFRmCjEwLjQ2NDk5OTk5OTk5OTk5ODEgVEwKMC4yIDAuMjU1IDAuMzMzIHJnCjUxLjAyMzYyMjA0NzI0NDEwMzMgOTYuMDk0NzI0NDA5NDQ4NjQ1IFRkCihTZXRodSBJbnN0aXR1dGUgb2YgVGVjaG5vbG9neSkgVGoKRVQKZW5kc3RyZWFtCmVuZG9iagoxIDAgb2JqCjw8L1R5cGUgL1BhZ2VzCi9LaWRzIFszIDAgUiBdCi9Db3VudCAxCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9CYXNlRm9udCAvSGVsdmV0aWNhCi9TdWJ0eXBlIC9UeXBlMQovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwovRmlyc3RDaGFyIDMyCi9MYXN0Q2hhciAyNTUKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZAovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKL0ZpcnN0Q2hhciAzMgovTGFzdENoYXIgMjU1Cj4+CmVuZG9iago3IDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9CYXNlRm9udCAvSGVsdmV0aWNhLU9ibGlxdWUKL1N1YnR5cGUgL1R5cGUxCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9GaXJzdENoYXIgMzIKL0xhc3RDaGFyIDI1NQo+PgplbmRvYmoKOCAwIG9iago8PAovVHlwZSAvRm9udAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkT2JsaXF1ZQovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKL0ZpcnN0Q2hhciAzMgovTGFzdENoYXIgMjU1Cj4+CmVuZG9iago5IDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9CYXNlRm9udCAvQ291cmllcgovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKL0ZpcnN0Q2hhciAzMgovTGFzdENoYXIgMjU1Cj4+CmVuZG9iagoxMCAwIG9iago8PAovVHlwZSAvRm9udAovQmFzZUZvbnQgL0NvdXJpZXItQm9sZAovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKL0ZpcnN0Q2hhciAzMgovTGFzdENoYXIgMjU1Cj4+CmVuZG9iagoxMSAwIG9iago8PAovVHlwZSAvRm9udAovQmFzZUZvbnQgL0NvdXJpZXItT2JsaXF1ZQovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKL0ZpcnN0Q2hhciAzMgovTGFzdENoYXIgMjU1Cj4+CmVuZG9iagoxMiAwIG9iago8PAovVHlwZSAvRm9udAovQmFzZUZvbnQgL0NvdXJpZXItQm9sZE9ibGlxdWUKL1N1YnR5cGUgL1R5cGUxCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9GaXJzdENoYXIgMzIKL0xhc3RDaGFyIDI1NQo+PgplbmRvYmoKMTMgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9UaW1lcy1Sb21hbgovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKL0ZpcnN0Q2hhciAzMgovTGFzdENoYXIgMjU1Cj4+CmVuZG9iagoxNCAwIG9iago8PAovVHlwZSAvRm9udAovQmFzZUZvbnQgL1RpbWVzLUJvbGQKL1N1YnR5cGUgL1R5cGUxCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9GaXJzdENoYXIgMzIKL0xhc3RDaGFyIDI1NQo+PgplbmRvYmoKMTUgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9UaW1lcy1JdGFsaWMKL1N1YnR5cGUgL1R5cGUxCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9GaXJzdENoYXIgMzIKL0xhc3RDaGFyIDI1NQo+PgplbmRvYmoKMTYgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9UaW1lcy1Cb2xkSXRhbGljCi9TdWJ0eXBlIC9UeXBlMQovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwovRmlyc3RDaGFyIDMyCi9MYXN0Q2hhciAyNTUKPj4KZW5kb2JqCjE3IDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9CYXNlRm9udCAvWmFwZkRpbmdiYXRzCi9TdWJ0eXBlIC9UeXBlMQovRmlyc3RDaGFyIDMyCi9MYXN0Q2hhciAyNTUKPj4KZW5kb2JqCjE4IDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9CYXNlRm9udCAvU3ltYm9sCi9TdWJ0eXBlIC9UeXBlMQovRmlyc3RDaGFyIDMyCi9MYXN0Q2hhciAyNTUKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1Byb2NTZXQgWy9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUldCi9Gb250IDw8Ci9GMSA1IDAgUgovRjIgNiAwIFIKL0YzIDcgMCBSCi9GNCA4IDAgUgovRjUgOSAwIFIKL0Y2IDEwIDAgUgovRjcgMTEgMCBSCi9GOCAxMiAwIFIKL0Y5IDEzIDAgUgovRjEwIDE0IDAgUgovRjExIDE1IDAgUgovRjEyIDE2IDAgUgovRjEzIDE3IDAgUgovRjE0IDE4IDAgUgo+PgovWE9iamVjdCA8PAo+Pgo+PgplbmRvYmoKMTkgMCBvYmoKPDwKL1Byb2R1Y2VyIChqc1BERiAyLjUuMSkKL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIwMzEyNTE1MyswNSczMCcpCj4+CmVuZG9iagoyMCAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMSAwIFIKL09wZW5BY3Rpb24gWzMgMCBSIC9GaXRIIG51bGxdCi9QYWdlTGF5b3V0IC9PbmVDb2x1bW4KPj4KZW5kb2JqCnhyZWYKMCAyMQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMTA2MTYgMDAwMDAgbiAKMDAwMDAxMjQzMyAwMDAwMCBuIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDA5NjYgMDAwMDAgbiAKMDAwMDAxMDY3MyAwMDAwMCBuIAowMDAwMDEwNzk4IDAwMDAwIG4gCjAwMDAwMTA5MjggMDAwMDAgbiAKMDAwMDAxMTA2MSAwMDAwMCBuIAowMDAwMDExMTk4IDAwMDAwIG4gCjAwMDAwMTEzMjEgMDAwMDAgbiAKMDAwMDAxMTQ1MCAwMDAwMCBuIAowMDAwMDExNTgyIDAwMDAwIG4gCjAwMDAwMTE3MTggMDAwMDAgbiAKMDAwMDAxMTg0NiAwMDAwMCBuIAowMDAwMDExOTczIDAwMDAwIG4gCjAwMDAwMTIxMDIgMDAwMDAgbiAKMDAwMDAxMjIzNSAwMDAwMCBuIAowMDAwMDEyMzM3IDAwMDAwIG4gCjAwMDAwMTI2ODEgMDAwMDAgbiAKMDAwMDAxMjc2NyAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9TaXplIDIxCi9Sb290IDIwIDAgUgovSW5mbyAxOSAwIFIKL0lEIFsgPDdCNjExNTdBQzcxNUMxRkQ2QjgyMUE1NEI3MkVFNDVEPiA8N0I2MTE1N0FDNzE1QzFGRDZCODIxQTU0QjcyRUU0NUQ+IF0KPj4Kc3RhcnR4cmVmCjEyODcxCiUlRU9G';
+
     function downloadResumePDF() {
-      const labelEl = document.getElementById('download-resume-label');
-      if (labelEl) labelEl.textContent = 'Downloading...';
-
-      try {
-        if (!window.jspdf || !window.jspdf.jsPDF) {
-          window.print();
-          if (labelEl) labelEl.textContent = 'Resume (PDF)';
-          return;
-        }
-
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        const marginX = 15;
-        const pageW = 210;
-        const contentW = pageW - marginX * 2;
-        let y = 17;
-
-        // Helper: Section Title + Divider
-        function addSectionHeading(title) {
-          y += 5.5;
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(9.5);
-          doc.setTextColor(15, 23, 42);
-          doc.text(title.toUpperCase(), marginX, y);
-          y += 1.6;
-          doc.setDrawColor(209, 213, 219);
-          doc.setLineWidth(0.35);
-          doc.line(marginX, y, pageW - marginX, y);
-          y += 4.8;
-        }
-
-        // Helper: Bullet with optional bold lead-in
-        function addBullet(boldLead, text) {
-          doc.setFontSize(9);
-          doc.setTextColor(31, 41, 55);
-          doc.setFont('helvetica', 'normal');
-          doc.text('•', marginX + 1.5, y);
-
-          const bulletX = marginX + 5;
-          const bulletW = contentW - 5;
-
-          if (boldLead) {
-            const fullText = boldLead + ' ' + text;
-            const lines = doc.splitTextToSize(fullText, bulletW);
-            lines.forEach((line, idx) => {
-              if (idx === 0 && line.startsWith(boldLead)) {
-                doc.setFont('helvetica', 'bold');
-                doc.setTextColor(17, 24, 39);
-                doc.text(boldLead, bulletX, y);
-                const leadW = doc.getTextWidth(boldLead);
-                doc.setFont('helvetica', 'normal');
-                doc.setTextColor(31, 41, 55);
-                doc.text(line.slice(boldLead.length), bulletX + leadW, y);
-              } else {
-                doc.setFont('helvetica', 'normal');
-                doc.setTextColor(31, 41, 55);
-                doc.text(line, bulletX, y);
-              }
-              y += 4.3;
-            });
-          } else {
-            const lines = doc.splitTextToSize(text, bulletW);
-            doc.text(lines, bulletX, y);
-            y += lines.length * 4.3;
-          }
-          y += 0.7;
-        }
-
-        // HEADER
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(20);
-        doc.setTextColor(15, 23, 42);
-        doc.text('ABISIVATHARANI S', marginX, y);
-
-        doc.setFontSize(10.5);
-        doc.setTextColor(21, 128, 61);
-        doc.text('Java Developer', pageW - marginX, y, { align: 'right' });
-
-        // Contact Bar with Clickable Links
-        y += 6.2;
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.2);
-        const contacts = [
-          { label: 'Madurai, Tamil Nadu, India', url: null },
-          { label: 'abisivatharanis@gmail.com', url: 'mailto:abisivatharanis@gmail.com' },
-          { label: 'linkedin.com/in/abisivatharanis', url: 'https://www.linkedin.com/in/abisivatharanis' },
-          { label: 'github.com/abisiva-19', url: 'https://github.com/abisiva-19' },
-          { label: 'portfolio-mu-red-84.vercel.app', url: 'https://portfolio-mu-red-84.vercel.app/' }
-        ];
-
-        let cx = marginX;
-        contacts.forEach((item, idx) => {
-          doc.setTextColor(55, 65, 81);
-          if (item.url) {
-            doc.textWithLink(item.label, cx, y, { url: item.url });
-          } else {
-            doc.text(item.label, cx, y);
-          }
-          cx += doc.getTextWidth(item.label);
-          if (idx < contacts.length - 1) {
-            doc.setTextColor(156, 163, 175);
-            doc.text('  |  ', cx, y);
-            cx += doc.getTextWidth('  |  ');
-          }
-        });
-
-        y += 3.2;
-        doc.setDrawColor(17, 24, 39);
-        doc.setLineWidth(0.6);
-        doc.line(marginX, y, pageW - marginX, y);
-
-        // PROFESSIONAL SUMMARY
-        addSectionHeading('Professional Summary');
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(9);
-        doc.setTextColor(31, 41, 55);
-        const summaryLines = doc.splitTextToSize(
-          'Java Developer with 1.5+ years of hands-on experience designing and engineering dependable business software using Java, Spring Boot, REST APIs, and MySQL. Proven track record delivering production backend modules and normalized relational databases across Enterprise Resource Planning (ERP), Billing & Point of Sale (POS), and Employee Management Systems (EMS) at Inovate Solution Technology.',
-          contentW
-        );
-        doc.text(summaryLines, marginX, y);
-        y += summaryLines.length * 4.4;
-
-        // WORK EXPERIENCE
-        addSectionHeading('Work Experience');
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.8);
-        doc.setTextColor(17, 24, 39);
-        doc.text('Java Developer — Inovate Solution Technology', marginX, y);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.6);
-        doc.setTextColor(75, 85, 99);
-        doc.text('Aug 2025 – Present', pageW - marginX, y, { align: 'right' });
-
-        y += 4.3;
-        doc.text('Full-time, On-site · Madurai, Tamil Nadu, India', marginX, y);
-        y += 4.8;
-
-        addBullet('Enterprise Resource Planning (ERP):', 'Designed and implemented backend business logic, procurement workflows, order tracking, and operational reporting modules backed by structured SQL schemas.');
-        addBullet('Billing & Point of Sale (POS):', 'Built real-time billing calculations, invoice generation, tax/discount validation, and automated stock synchronization to keep sales desk transactions and inventory records aligned.');
-        addBullet('Employee Management System (EMS):', 'Developed core HR and employee management modules—employee records, attendance/leave tracking, payroll support, and role-based access control (RBAC).');
-
-        // ENTERPRISE PROJECTS
-        addSectionHeading('Enterprise Projects');
-        const resumeProjects = [
-          {
-            name: 'Enterprise Resource Planning (ERP) System',
-            bullets: [
-              'Engineered scalable Java and Spring Boot backend services connecting core business operations from procurement and order tracking to operational reporting.',
-              'Structured normalized MySQL database schemas and SQL queries to preserve transactional integrity and reporting accuracy across multi-module workflows.'
-            ]
-          },
-          {
-            name: 'Billing & Point of Sale (POS) System',
-            bullets: [
-              'Implemented accurate retail billing calculations, invoice generation, and tax/discount validation logic with clean SQL database operations and error handling.',
-              'Automated real-time stock level updates tied directly to checkout transactions to keep sales and inventory records synchronized.'
-            ]
-          },
-          {
-            name: 'Employee Management System (EMS)',
-            bullets: [
-              'Developed CRUD modules and role-based access control (RBAC) for managing employee profiles, departments, and leave approval workflows.',
-              'Built backend logic to process attendance logs and organize SQL reporting tables supporting structured payroll operations.'
-            ]
-          }
-        ];
-
-        resumeProjects.forEach((proj) => {
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(9.4);
-          doc.setTextColor(17, 24, 39);
-          doc.text(proj.name, marginX, y);
-          y += 4.5;
-          proj.bullets.forEach((b) => addBullet(null, b));
-          y += 1.4;
-        });
-
-        // TECHNICAL SKILLS
-        addSectionHeading('Technical Skills');
-        const skillRows = [
-          ['Backend & APIs:', 'Java, Spring Boot, C#, .NET, REST APIs, Object-Oriented Programming (OOP)'],
-          ['Databases:', 'MySQL, SQL'],
-          ['Frontend & UI:', 'HTML5, CSS3, JavaScript, React.js'],
-          ['Tools & Version Control:', 'Git, GitHub']
-        ];
-
-        skillRows.forEach(([label, items]) => {
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(9);
-          doc.setTextColor(17, 24, 39);
-          doc.text(label, marginX, y);
-
-          doc.setFont('helvetica', 'normal');
-          doc.setTextColor(31, 41, 55);
-          doc.text(items, marginX + 42, y);
-          y += 5.1;
-        });
-
-        // EDUCATION
-        addSectionHeading('Education');
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.6);
-        doc.setTextColor(17, 24, 39);
-        doc.text('Bachelor of Technology (B.Tech) — Information Technology', marginX, y);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.6);
-        doc.setTextColor(75, 85, 99);
-        doc.text('Tamil Nadu, India', pageW - marginX, y, { align: 'right' });
-
-        y += 4.6;
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9);
-        doc.setTextColor(55, 65, 81);
-        doc.text('Sethu Institute of Technology', marginX, y);
-
-        doc.save('Abisivatharani_S_Resume.pdf');
-      } catch (err) {
-        window.print();
-      } finally {
-        setTimeout(() => {
-          if (labelEl) labelEl.textContent = 'Resume (PDF)';
-        }, 900);
-      }
+      const bytes = Uint8Array.from(atob(RESUME_PDF_BASE64), (c) => c.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Abisivatharani_S_Resume.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Downloaded Abisivatharani_S_Resume.pdf');
     }
 
     // Active Section Navigation Scroll-Spy
@@ -1688,4 +1728,5 @@
     renderProjects();
   </script>
 </body>
+
 </html>
